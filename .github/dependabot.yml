@@ -1,0 +1,7 @@
+# Keeps the local-preview gems up to date. GitHub Pages builds with its own versions.
+version: 2
+updates:
+  - package-ecosystem: "bundler"
+    directory: "/"
+    schedule:
+      interval: "monthly"

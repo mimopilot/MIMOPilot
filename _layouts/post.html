@@ -1,0 +1,23 @@
+---
+layout: default
+---
+<article class="post">
+  <header class="page-head">
+    <div class="wrap">
+      <p class="label"><a href="{{ '/log/' | relative_url }}">Development log</a> / {{ page.category | default: 'Update' }}</p>
+      <h1>{{ page.title }}</h1>
+      {%- if page.summary %}<p class="lede">{{ page.summary }}</p>{% endif %}
+      <p class="byline mono"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%-d %B %Y' }}</time> &middot; {{ page.author }}</p>
+    </div>
+  </header>
+  <div class="wrap prose">
+{{ content }}
+    <aside class="post-foot">
+      <p>Questions or comments on this post? <a href="https://github.com/{{ site.github_repo }}/discussions">Discuss it on GitHub</a> or <a href="mailto:{{ site.contact_email }}?subject={{ page.title | uri_escape }}">email us</a>.</p>
+      <p class="post-nav">
+        {%- if page.previous %}<a href="{{ page.previous.url | relative_url }}">&larr; {{ page.previous.title }}</a>{% endif %}
+        {%- if page.next %}<a class="next" href="{{ page.next.url | relative_url }}">{{ page.next.title }} &rarr;</a>{% endif %}
+      </p>
+    </aside>
+  </div>
+</article>

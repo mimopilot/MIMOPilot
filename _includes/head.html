@@ -1,0 +1,30 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- comment -%}
+  Security: this site runs no JavaScript at all. The policy below blocks every
+  script, every third-party request and every form. GitHub Pages cannot send
+  custom HTTP headers, so the policy is set here; see SECURITY.md.
+{%- endcomment %}
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+{%- if page.title %}
+<title>{{ page.title | escape }} | {{ site.title | escape }}</title>
+{%- else %}
+<title>{{ site.title | escape }}: {{ site.tagline | escape }}</title>
+{%- endif %}
+{%- assign desc = page.summary | default: page.description | default: site.description | strip_html | strip_newlines | truncate: 200 %}
+<meta name="description" content="{{ desc | escape }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:site_name" content="{{ site.title | escape }}">
+<meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+<meta property="og:description" content="{{ desc | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:type" content="{% if page.date %}article{% else %}website{% endif %}">
+<meta property="og:image" content="{{ '/assets/img/social-card.png' | absolute_url }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="any">
+<link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
+<link rel="preload" href="{{ '/assets/fonts/inter-latin-400-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+<link rel="alternate" type="application/atom+xml" title="{{ site.title }} development log" href="{{ '/feed.xml' | relative_url }}">

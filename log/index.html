@@ -1,0 +1,24 @@
+---
+title: Development log
+permalink: /log/
+kicker: Development log
+lede: "Regular notes on what we are building: the research, the channel emulator, ChannelLab and the brand. Including what did not work, because that is usually the useful part."
+summary: "Regular development notes from the MIMOPilot project: research, channel emulator, ChannelLab."
+---
+<p class="mono">Subscribe: <a href="{{ '/feed.xml' | relative_url }}">Atom feed</a> &middot; Questions: <a href="https://github.com/{{ site.github_repo }}/discussions">GitHub Discussions</a></p>
+{%- assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
+{%- for y in years %}
+<h2>{{ y.name }}</h2>
+<ul class="log-list wide">
+  {%- for post in y.items %}
+  <li>
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%-d %b %Y' }}</time>
+    <div>
+      <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+      <p>{{ post.summary }}</p>
+    </div>
+    <span class="cat">{{ post.category }}</span>
+  </li>
+  {%- endfor %}
+</ul>
+{%- endfor %}

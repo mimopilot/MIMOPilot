@@ -1,0 +1,2 @@
+{%- comment -%} Pre-filled demo request email. Usage: {% include demo-link.html label="Request a demo" class="btn btn-solid" subject="Channel%20emulator%20demo" %} {%- endcomment -%}
+<a class="{{ include.class | default: 'btn btn-solid' }}" href="mailto:{{ site.contact_email }}?subject={{ include.subject | default: site.demo_subject }}&amp;body={{ site.demo_body }}">{{ include.label | default: 'Request a demo' }}</a>

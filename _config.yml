@@ -1,0 +1,73 @@
+# ---------------------------------------------------------------------------
+# MIMOPilot website: site settings
+# Edit the values marked CHANGE before the first publish. See README.md.
+# ---------------------------------------------------------------------------
+
+title: MIMOPilot
+tagline: Joint channel estimation and equalisation for fast-moving users
+description: >-
+  MIMOPilot is a research project at Trinity College Dublin developing
+  low-complexity, low-overhead joint channel estimation and equalisation for
+  multiuser massive MIMO in time-varying channels, with a 3GPP TR 38.901
+  channel emulator on software-defined radios and ChannelLab, a teaching app
+  for the wireless channel.
+
+# CHANGE: the address the site is served from.
+#   User or organisation site (repo named <name>.github.io): url: "https://<name>.github.io", baseurl: ""
+#   Project site (repo named mimopilot under <name>):        url: "https://<name>.github.io", baseurl: "/mimopilot"
+#   Custom domain later (for example mimopilot.ie):          url: "https://mimopilot.ie",      baseurl: ""
+url: "https://mimopilot.github.io"
+baseurl: "/MIMOPilot"
+
+# CHANGE: public contact address (a project or lab mailbox is better than a personal one).
+contact_email: "CHANGE-ME@tcd.ie"
+
+# Pre-filled demo request email (percent-encoded; edit the questions in README if needed).
+demo_subject: "Demo%20request"
+demo_body: "Name%3A%0AOrganisation%3A%0ARole%3A%0A%0AWhat%20would%20you%20like%20to%20test%20or%20teach%3F%0A%0ARadios%20and%20setup%20you%20use%20%28model%2C%20band%2C%20bandwidth%29%3A%0A%0ATimeline%20%28now%20%2F%20this%20quarter%20%2F%20later%20%2F%20just%20exploring%29%3A%0A"
+
+# CHANGE: the GitHub repository that holds this site, as owner/name.
+# Used for the "Discuss this post" links (GitHub Discussions must be switched on).
+github_repo: "mimopilot/MIMOPilot"
+
+lang: en-IE
+timezone: Europe/Dublin
+
+organisation: Newwave Lab, School of Engineering, Trinity College Dublin
+funder_line: >-
+  The ARC Hub for ICT is co-funded by the Government of Ireland and the
+  European Union through the ERDF Southern, Eastern &amp; Midland Regional
+  Programme 2021-2027.
+
+# Blog (development log)
+permalink: /log/:year/:month/:title/
+excerpt_separator: "<!--more-->"
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter_opts:
+    disable: true
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+
+feed:
+  path: feed.xml
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post, author: "MIMOPilot team" }
+  - scope: { path: "" }
+    values: { layout: page }
+
+exclude:
+  - README.md
+  - SECURITY.md
+  - docs/
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+  - .github/

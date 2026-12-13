@@ -1,0 +1,154 @@
+---
+layout: default
+body_class: home
+---
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="label">MIMOPilot // Trinity College Dublin</p>
+      <h1>Channel estimation that keeps up with moving users.</h1>
+      <p class="lede">MIMOPilot is a research project at Trinity College Dublin. We are developing a way for base stations with many antennas to estimate and correct the radio channel of several fast-moving users at once, with fewer pilot signals and less computation than current methods. To test it properly we built a channel emulator on real radios. To explain it, we built ChannelLab.</p>
+      <div class="btn-row">
+        <a class="btn btn-solid" href="{{ '/contact/' | relative_url }}#demo">Request a demo</a>
+        <a class="btn" href="{{ '/emulator/' | relative_url }}">See how the emulator works</a>
+      </div>
+    </div>
+    <aside class="facts" aria-label="Project facts">
+      <p class="label">Project sheet</p>
+      <table>
+        <tr><th scope="row">Project</th><td>MIMOPilot, ID C1-11</td></tr>
+        <tr><th scope="row">Host</th><td>Newwave Lab, School of Engineering, Trinity College Dublin</td></tr>
+        <tr><th scope="row">Support</th><td>ARC Hub for ICT</td></tr>
+        <tr><th scope="row">Topic</th><td>Joint channel estimation and equalisation for multiuser massive MIMO in time-varying channels</td></tr>
+        <tr><th scope="row">Radios</th><td>USRP X310 and N310 software-defined radios</td></tr>
+        <tr><th scope="row">Channel model</th><td>3GPP TR 38.901, V19.5.0</td></tr>
+        <tr><th scope="row">Status</th><td>In development, 2026</td></tr>
+      </table>
+    </aside>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="label">01 // What we are building</p>
+        <h2>One research problem, three outcomes</h2>
+      </div>
+      <p>The receiver algorithm is the research. The emulator and ChannelLab came out of the work of testing and explaining it, and both turned out to be useful on their own.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <img class="mark" src="{{ '/assets/img/mimopilot-icon-light.svg' | relative_url }}" alt="" width="84" height="64">
+        <h3>MIMOPilot receiver</h3>
+        <p class="status research">Research</p>
+        <p>Joint channel estimation and equalisation for multiuser massive <abbr title="multiple-input multiple-output">MIMO</abbr>, built for users who move fast enough that the channel changes within a single frame.</p>
+        <a class="more" href="{{ '/mimopilot/' | relative_url }}">The research</a>
+      </div>
+      <div class="card">
+        <img class="mark" src="{{ '/assets/img/chapters/chapter-08-emulator.svg' | relative_url }}" alt="" width="64" height="64">
+        <h3>Channel emulator</h3>
+        <p class="status">Prototype running on USRPs</p>
+        <p>Reproduces 3GPP TR 38.901 channels in real time between real radios, so a receiver can be tested against a known, repeatable channel on the bench instead of in the field.</p>
+        <a class="more" href="{{ '/emulator/' | relative_url }}">How it works</a>
+      </div>
+      <div class="card">
+        <img class="mark" src="{{ '/assets/img/channellab-icon-light.svg' | relative_url }}" alt="" width="74" height="64">
+        <h3>ChannelLab</h3>
+        <p class="status ok">MATLAB V4 &middot; Python edition in progress</p>
+        <p>A teaching app for the wireless channel: eight chapters from path loss to the emulator itself, with live controls, three learning levels and lab assignments.</p>
+        <a class="more" href="{{ '/channellab/' | relative_url }}">About ChannelLab</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section on-navy">
+  <div class="wrap">
+    <p class="label">02 // In plain words</p>
+    <h2>Why the channel is the hard part</h2>
+    <div class="explain">
+      <div>
+        <span class="num">01</span>
+        <h3>The channel</h3>
+        <p>Between a transmitter and a receiver, the signal bounces off buildings, vehicles and people. The receiver gets many delayed, weakened copies of what was sent. Engineers call this combined effect the <span class="hl">channel</span>.</p>
+      </div>
+      <div>
+        <span class="num">02</span>
+        <h3>Movement makes it worse</h3>
+        <p>When a user moves, each copy shifts slightly in frequency (the Doppler effect) and the channel keeps changing. An estimate made at the start of a frame can be out of date by the end of it.</p>
+      </div>
+      <div>
+        <span class="num">03</span>
+        <h3>Pilots cost capacity</h3>
+        <p>Receivers learn the channel from known reference signals called <span class="hl">pilots</span>. More users and faster movement call for more pilots, and every pilot takes room from data. MIMOPilot aims to keep the estimate accurate with fewer of them.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="label">03 // Development log</p>
+        <h2>What we are working on</h2>
+      </div>
+      <p>We post what we build, what works and what does not, at regular intervals. <a href="{{ '/feed.xml' | relative_url }}">Subscribe with the Atom feed</a> to get new posts in any feed reader.</p>
+    </div>
+    <ul class="log-list">
+      {%- for post in site.posts limit: 4 %}
+      <li>
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%-d %b %Y' }}</time>
+        <div>
+          <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+          <p>{{ post.summary }}</p>
+        </div>
+        <span class="cat">{{ post.category }}</span>
+      </li>
+      {%- endfor %}
+    </ul>
+    <div class="btn-row"><a class="btn" href="{{ '/log/' | relative_url }}">All posts</a></div>
+  </div>
+</section>
+
+<section class="section tint">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="label">04 // Who it is for</p>
+        <h2>Find your starting point</h2>
+      </div>
+      <p>The same work serves three kinds of people. Pick the one closest to you; each has a direct line to us.</p>
+    </div>
+    <div class="audiences">
+      <div class="audience">
+        <h3>Radio and O-RAN test teams</h3>
+        <ul>
+          <li>Test receivers against standard 3GPP channels on the bench</li>
+          <li>Run the same channel again, with the same seed, after every change</li>
+          <li>Check <abbr title="Open Radio Access Network">O-RAN</abbr> radio units and software receivers before field trials</li>
+        </ul>
+        <p class="aud-links">{% include demo-link.html label="Request an emulator demo" subject="Channel%20emulator%20demo" %} <a href="{{ '/emulator/' | relative_url }}">The emulator</a></p>
+      </div>
+      <div class="audience">
+        <h3>Universities and teaching labs</h3>
+        <ul>
+          <li>Teach the wireless channel with live plots instead of static slides</li>
+          <li>One app for first-year and postgraduate classes, with three levels</li>
+          <li>Graded lab assignments with numbers unique to each student</li>
+        </ul>
+        <p class="aud-links">{% include demo-link.html label="Ask about ChannelLab" subject="ChannelLab%20for%20teaching" %} <a href="{{ '/channellab/' | relative_url }}">ChannelLab</a></p>
+      </div>
+      <div class="audience">
+        <h3>Research groups</h3>
+        <ul>
+          <li>Compare channel estimation and equalisation results on shared scenarios</li>
+          <li>Test waveforms and massive MIMO receivers on real radios</li>
+          <li>Collaborate on joint papers and project proposals</li>
+        </ul>
+        <p class="aud-links">{% include demo-link.html label="Start a conversation" subject="Research%20collaboration" class="btn" %} <a href="{{ '/mimopilot/' | relative_url }}">The research</a></p>
+      </div>
+    </div>
+  </div>
+</section>

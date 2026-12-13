@@ -1,0 +1,7 @@
+{%- assign here = page.url -%}
+<li><a href="{{ '/mimopilot/' | relative_url }}"{% if here contains '/mimopilot/' %} aria-current="page"{% endif %}>Research</a></li>
+<li><a href="{{ '/emulator/' | relative_url }}"{% if here contains '/emulator/' %} aria-current="page"{% endif %}>Channel emulator</a></li>
+<li><a href="{{ '/channellab/' | relative_url }}"{% if here contains '/channellab/' %} aria-current="page"{% endif %}>ChannelLab</a></li>
+<li><a href="{{ '/log/' | relative_url }}"{% if here contains '/log/' %} aria-current="page"{% endif %}>Development log</a></li>
+<li><a href="{{ '/about/' | relative_url }}"{% if here contains '/about/' %} aria-current="page"{% endif %}>About</a></li>
+<li><a class="nav-cta" href="{{ '/contact/' | relative_url }}#demo"{% if here contains '/contact/' %} aria-current="page"{% endif %}>Request a demo</a></li>
