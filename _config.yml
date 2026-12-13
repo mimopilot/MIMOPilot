@@ -20,7 +20,7 @@ url: "https://mimopilot.github.io"
 baseurl: "/MIMOPilot"
 
 # CHANGE: public contact address (a project or lab mailbox is better than a personal one).
-contact_email: "CHANGE-ME@tcd.ie"
+contact_email: "mimopilotc111@gmail.com"
 
 # Pre-filled demo request email (percent-encoded; edit the questions in README if needed).
 demo_subject: "Demo%20request"

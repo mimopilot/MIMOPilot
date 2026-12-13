@@ -19,7 +19,7 @@ The site is hosted on GitHub Pages, a service of GitHub, Inc. Like any web serve
 
 ## When you email us
 
-If you email us, we receive your email address, your name if you include it, and whatever you write. We use it only to reply and to follow up on what you asked about. We do not add you to a mailing list, and we do not share your message outside the project team without your permission. Email is handled by Trinity College Dublin's email service.
+If you email us, we receive your email address, your name if you include it, and whatever you write. We use it only to reply and to follow up on what you asked about. We do not add you to a mailing list, and we do not share your message outside the project team without your permission. Our mailbox is a Gmail account, so email you send us is also processed by Google under the [Google Privacy Policy](https://policies.google.com/privacy).
 
 ## GitHub Discussions
 

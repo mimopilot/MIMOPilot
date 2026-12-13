@@ -29,7 +29,7 @@ Then work through the settings checklist in `SECURITY.md`.
 - [ ] The FAQ answers on `emulator.md` and `channellab.md` match how you actually share the tools.
 - [ ] Project details (ID, hardware, status) on `index.html` and the research page are ones you are happy to make public.
 - [ ] Funder acknowledgement matches the ARC Hub for ICT publicity requirements. Their communications guidelines may require the official logo strip (Government of Ireland, EU co-funding, Southern Regional Assembly, Research Ireland). Ask the Hub for the files, add them to `assets/img/funders/`, and place them in `_includes/footer.html`.
-- [ ] Privacy notice and terms read by Trinity College Dublin's data protection and legal contacts. The privacy notice assumes the contact mailbox is a TCD address.
+- [ ] Privacy notice and terms read by Trinity College Dublin's data protection and legal contacts. The privacy notice says the contact mailbox is a Gmail account.
 - [ ] TCD branding rules checked if the Trinity name or crest is used beyond plain text.
 
 ## Adding a development log post
