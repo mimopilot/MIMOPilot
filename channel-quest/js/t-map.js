@@ -76,9 +76,17 @@ export function createModel(p, engineer = false) {
     }
     return L;
   }
+  // 3GPP TR 38.901 path loss (simplified to 2D distance, UE at 1.5 m). LOS is decided by the buildings on the map.
+  function pl38901(d, fc, los) {
+    const L = Math.log10(Math.max(d, 10)), F = Math.log10(fc);
+    if (p.model === 'umi') { const a = 32.4 + 21 * L + 20 * F; return los ? a : Math.max(a, 22.4 + 35.3 * L + 21.3 * F); }
+    if (p.model === 'uma') { const a = 28 + 22 * L + 20 * F; return los ? a : Math.max(a, 13.54 + 39.08 * L + 20 * F); }
+    const a = 32.4 + 17.3 * L + 20 * F; return los ? a : Math.max(a, 17.3 + 38.3 * L + 24.9 * F);
+  }
+  function isLos(a, b) { return !walls.some((w) => segIntersect(a.x, a.y, b.x, b.y, w.x1, w.y1, w.x2, w.y2)); }
   function linkSnr(tx, rx, power = s.power) {
     const d = dist(tx, rx);
-    let PL = pathLoss(d, s.f, p.n || 2) + wallLoss(tx, rx);
+    let PL = p.model ? pl38901(d, s.f, isLos(tx, rx)) : pathLoss(d, s.f, p.n || 2) + wallLoss(tx, rx);
     if (p.absorb) PL += (s.storm ? p.absorb.storm : p.absorb.clear) * (s.f / 28) * (d / 1000);
     if (shadow && !rx.relay) PL += shadow(rx.x, rx.y);
     const rxp = power + beamGain(tx, rx) - PL;

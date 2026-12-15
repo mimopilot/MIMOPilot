@@ -87,6 +87,11 @@ a.tile:hover { border-color: var(--navy); }
 .tile .boss { position: absolute; top: 8px; right: 8px; font-family: var(--mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; background: var(--orange); color: #fff; padding: 1px 6px; }
 .tile.locked .boss { background: #c7c9d3; }
 
+/* coming soon */
+.coming { border: 1px dashed var(--navy); padding: 22px 24px; margin: 8px 0 0; background: var(--paper-teal); }
+.coming h2 { margin-bottom: 0.4em; }
+.coming p:last-child { margin: 0; max-width: 70ch; }
+
 /* settings */
 .settings { border: 1px solid var(--rule); }
 .set-row { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 18px; border-top: 1px solid var(--rule); }

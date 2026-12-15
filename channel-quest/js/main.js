@@ -8,8 +8,13 @@ import * as map from './t-map.js';
 import * as plot from './t-plot.js';
 import * as multi from './t-multi.js';
 import * as quiz from './t-quiz.js';
+import * as fade from './t-fade.js';
+import * as motion from './t-motion.js';
+import * as isi from './t-isi.js';
+import * as forge from './t-forge.js';
+import * as frontier from './t-frontier.js';
 
-const TEMPLATES = { wave, bits, cons, map, plot, multi, quiz };
+const TEMPLATES = { wave, bits, cons, map, plot, multi, quiz, fade, motion, isi, forge, frontier };
 const SAVE_KEY = 'channel-quest-v1';
 const DEFAULTS = { stars: {}, depth: 'explorer', sound: false, unlockAll: false, predicted: {} };
 
@@ -166,7 +171,11 @@ function showMap() {
   });
   shell(el('div', { class: 'map-head' },
     el('h1', {}, 'World map'),
-    el('p', {}, `${total} of ${LEVELS.filter(playable).length * 3} stars collected. Finish a level with at least one star to unlock the next.`)), ...worlds);
+    el('p', {}, `${total} of ${LEVELS.filter(playable).length * 3} stars collected. Finish a level with at least one star to unlock the next.`)), ...worlds,
+  el('section', { class: 'coming' },
+    el('p', { class: 'label' }, 'Coming soon'),
+    el('h2', {}, 'More levels and new worlds are on the way'),
+    el('p', {}, 'New levels are coming to every world, and new worlds are coming too. Your stars are kept in this browser, so they will still be here when the new levels arrive.')));
 }
 
 // ---------- settings ----------
@@ -310,6 +319,10 @@ function showResult(lv, stars, prev) {
       el('p', {}, card.text || ''),
       state.depth === 'engineer' && card.eq ? el('p', { class: 'eq' }, card.eq) : null,
       state.depth !== 'engineer' && card.eq ? el('p', { class: 'muted' }, 'Switch to Engineer depth in Settings to see the formula.') : null),
+    lv.id === LEVELS[LEVELS.length - 1].id ? el('section', { class: 'coming' },
+      el('p', { class: 'label' }, 'Coming soon'),
+      el('h2', {}, 'This is not the end'),
+      el('p', {}, 'New levels are coming to every world, and new worlds are coming too. Keep playing Signal Odyssey while you wait: its rounds never run out.')) : null,
     el('div', { class: 'btn-row' },
       next && unlocked(next) ? el('a', { class: 'btn btn-solid', href: `#/level/${next.id}` }, `Next: ${next.title}`) : null,
       el('button', { type: 'button', class: 'btn', onclick: () => showPlay(lv) }, 'Replay'),
