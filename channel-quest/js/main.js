@@ -73,12 +73,20 @@ function shell(...content) {
   sound.off();
   app.replaceChildren(
     el('header', { class: 'top' },
-      el('a', { class: 'brand', href: '#/' }, 'Channel Quest'),
+      el('a', { class: 'brand', href: '#/' },
+        el('img', { src: '../assets/img/channel-quest-icon.svg', alt: '', width: 36, height: 36 }),
+        el('span', { class: 'brand-text' }, el('span', { class: 'brand-name' }, 'Channel Quest'), el('span', { class: 'brand-sub' }, 'a ChannelLab game'))),
       el('nav', { 'aria-label': 'Game' },
         el('a', { href: '#/map' }, 'World map'),
-        el('a', { href: '#/settings' }, 'Settings'),
-        el('a', { href: '../', class: 'out' }, 'MIMOPilot site'))),
-    el('main', { id: 'main', class: 'screen' }, ...content));
+        el('a', { href: '#/settings' }, 'Settings')),
+      el('a', { class: 'return', href: '../' },
+        el('img', { src: 'img/return.svg', alt: '', width: 20, height: 20 }), 'Return to MIMOPilot')),
+    el('main', { id: 'main', class: 'screen' }, ...content),
+    el('footer', { class: 'foot' },
+      el('div', { class: 'foot-logos' },
+        el('a', { href: '../channellab/' }, el('img', { src: '../assets/img/channellab-horizontal-notag-light.svg', alt: 'ChannelLab', width: 170, height: 40 })),
+        el('a', { href: '../' }, el('img', { src: '../assets/img/mimopilot-horizontal-notag-light-accessible.svg', alt: 'MIMOPilot', width: 150, height: 44 }))),
+      el('p', {}, 'Channel Quest is part of ChannelLab, a MIMOPilot project at Newwave Lab, School of Engineering, Trinity College Dublin.')));
   window.scrollTo(0, 0);
 }
 
