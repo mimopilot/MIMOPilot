@@ -312,3 +312,9 @@ figcaption { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); 
 .card .game-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; font-weight: 600; text-decoration: none; }
 .card .game-link img { width: 40px; height: 40px; }
 .card .game-link:hover span { text-decoration: underline; text-decoration-color: var(--blue-text); text-underline-offset: 3px; }
+.card .game-link img { animation: game-pulse 1.6s ease-in-out infinite; border-radius: 9px; }
+@keyframes game-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 53, 0); }
+  50% { box-shadow: 0 0 0 6px rgba(255, 107, 53, 0.45); }
+}
+@media (prefers-reduced-motion: reduce) { .card .game-link img { animation: none; } }
