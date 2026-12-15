@@ -1,4 +1,5 @@
-// Channel Quest: worlds and levels. A level with a template (t) is playable; the rest are listed as coming.
+// Channel Quest: worlds and levels.
+import { LEVELS_5_9 } from './levels-5-9.js';
 
 export const WORLDS = [
   { id: 0, name: 'Spark Island', concept: 'What a signal is' },
@@ -510,20 +511,11 @@ const L = [
 // task types for the multipath levels (set here to keep the data above readable)
 const MULTI_TASK = { 41: 'reach', 42: 'scan', 43: 'scan', 44: 'quiz', 45: 'quiz', 46: 'scan', 47: 'match', 48: 'aoa', 49: 'quiz', 50: 'worst' };
 
-// ---------- planned levels (51-100) ----------
-const PLANNED = [
-  [5, ['Histogram Walk', 'Rayleigh Woods', 'The Clearing', 'How Long in the Dark?', 'Outage Gamble', 'How Far Apart?', 'Pick the Better One', 'Blend Them', 'Mystery Data', 'Forest Expedition']],
-  [6, ['Siren', 'Radar Gun', 'Doppler Bowl', 'Spinning Stars', 'Coherence Clock', 'Pilot Timing', 'Highway Convoy', 'Drone Sky', 'Tunnel Mouth', 'Bullet Train']],
-  [7, ['Smeared Symbols', "Power Won't Help", 'Flat Band Hunt', 'Notched Spectrum', 'Slow Down', 'Many Small Carriers', 'Guard Gap', 'Flat or Not?', 'Wideband Tax', 'Cathedral Concert']],
-  [8, ['Pilot Seeds', 'LS vs MMSE', 'Fill the Gaps', 'Zero-Forcing Hammer', 'MMSE Balance', 'Two Voices', 'Beam Painter', 'Double Lane', 'Crowd Control', 'Forge Trial']],
-  [9, ['Street Canyon', 'City Macro', 'Open Office', 'Blocked Beam', 'Smart Mirror', 'Delay-Doppler Map', 'OTFS Run', 'Chirp Tuner', 'Sense and Talk', 'Signal Odyssey']],
-];
-
 export const LEVELS = [
   ...L.map((l) => {
     if (l.t === 'multi') l.p.task = l.p.task === 'worst' ? 'worst' : MULTI_TASK[l.id];
     if (l.id % 10 === 0) l.boss = true;
     return l;
   }),
-  ...PLANNED.flatMap(([w, names]) => names.map((title, i) => ({ id: w * 10 + i + 1, world: w, title, boss: i === 9 }))),
+  ...LEVELS_5_9.map((l) => { if (l.id % 10 === 0) l.boss = true; return l; }),
 ];

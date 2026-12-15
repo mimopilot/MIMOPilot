@@ -201,3 +201,34 @@ export function label(ctx, txt, x, y, { color = COL.ink, align = 'left', size = 
 }
 
 export const fmtDb = (v) => (v >= 0 ? '+' : '') + v.toFixed(1) + ' dB';
+
+// A multiple-choice question shown in the side panel. onAnswer(index) is called once.
+export function sideQuiz(parent, quiz, onAnswer) {
+  parent.append(el('p', { class: 'note strong' }, quiz.q));
+  const opts = el('div', { class: 'options small' });
+  let done = false;
+  quiz.options.forEach((o, i) => {
+    const b = el('button', { type: 'button', class: 'opt', text: o });
+    b.addEventListener('click', () => {
+      if (done) return;
+      done = true;
+      b.classList.add(i === quiz.a ? 'right' : 'wrong');
+      if (i !== quiz.a) opts.children[quiz.a].classList.add('right');
+      if (quiz.why) parent.append(el('p', { class: 'note' }, quiz.why));
+      onAnswer(i);
+    });
+    opts.append(b);
+  });
+  parent.append(opts);
+}
+
+// Animation loop helper: calls step(dt) every frame until stopped.
+export function ticker(step) {
+  let raf = 0, last = 0, on = false;
+  const loop = (now) => { if (!on) return; const dt = Math.min(0.1, (now - last) / 1000); last = now; step(dt); raf = requestAnimationFrame(loop); };
+  return {
+    start() { if (on) return; on = true; last = performance.now(); raf = requestAnimationFrame(loop); },
+    stop() { on = false; cancelAnimationFrame(raf); },
+    get running() { return on; },
+  };
+}

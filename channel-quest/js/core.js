@@ -178,3 +178,116 @@ export function rmsDelaySpread(paths) {
   const m2 = paths.reduce((a, p, i) => a + P[i] * p.delay * p.delay, 0) / S;
   return Math.sqrt(Math.max(0, m2 - m * m));
 }
+
+// ---------- fading statistics ----------
+export function besselJ0(x) {
+  // Abramowitz & Stegun 9.4.1 / 9.4.3
+  const ax = Math.abs(x);
+  if (ax <= 3) {
+    const y = (x / 3) ** 2;
+    return 1 - 2.2499997 * y + 1.2656208 * y ** 2 - 0.3163866 * y ** 3 + 0.0444479 * y ** 4 - 0.0039444 * y ** 5 + 0.00021 * y ** 6;
+  }
+  const y = 3 / ax;
+  const f0 = 0.79788456 - 0.00000077 * y - 0.0055274 * y ** 2 - 0.00009512 * y ** 3 + 0.00137237 * y ** 4 - 0.00072805 * y ** 5 + 0.00014476 * y ** 6;
+  const t0 = ax - 0.78539816 - 0.04166397 * y - 0.00003954 * y ** 2 + 0.00262573 * y ** 3 - 0.00054125 * y ** 4 - 0.00029333 * y ** 5 + 0.00013558 * y ** 6;
+  return (f0 * Math.cos(t0)) / Math.sqrt(ax);
+}
+export function besselI0(x) {
+  let s = 1, t = 1;
+  for (let k = 1; k < 60; k++) { t *= (x / (2 * k)) ** 2; s += t; if (t < 1e-14 * s) break; }
+  return s;
+}
+// Marcum Q1(a, b) by numerical integration of the Rician density (good enough for the game).
+export function marcumQ1(a, b) {
+  if (b <= 0) return 1;
+  const top = a + b + 12;
+  const n = 4000, h = (top - b) / n;
+  let s = 0;
+  for (let i = 0; i <= n; i++) {
+    const x = b + i * h;
+    const v = x * Math.exp(-(x * x + a * a) / 2 + Math.log(besselI0s(a * x)) + a * x);
+    s += (i === 0 || i === n ? 0.5 : 1) * v;
+  }
+  return Math.min(1, s * h);
+}
+// exponentially scaled I0: I0(x)·e^(−x)
+export function besselI0s(x) {
+  if (x < 15) return besselI0(x) * Math.exp(-x);
+  return (1 / Math.sqrt(2 * Math.PI * x)) * (1 + 1 / (8 * x) + 9 / (128 * x * x));
+}
+// Outage = P(SNR < threshold) when mean SNR is M times the threshold (linear).
+export const rayleighOutage = (M) => 1 - Math.exp(-1 / M);
+export const selectionOutage = (M, N) => Math.pow(rayleighOutage(M), N);
+export function mrcOutage(M, N) {
+  const x = 1 / M;
+  let s = 0, t = 1;
+  for (let k = 0; k < N; k++) { s += t; t *= x / (k + 1); }
+  return Math.max(0, 1 - Math.exp(-x) * s);
+}
+export function ricianOutage(M, K) {
+  // |h|² normalised to mean 1; outage if |h|² < 1/M
+  return 1 - marcumQ1(Math.sqrt(2 * K), Math.sqrt((2 * (K + 1)) / M));
+}
+
+// Sum-of-sinusoids fading generator (Clarke/Jakes) with optional line of sight.
+export function fadingProcess(seed, { fd = 10, K = 0, N = 24 } = {}) {
+  const r = rng(seed);
+  const comps = Array.from({ length: N }, () => ({ a: 2 * Math.PI * r(), ph: 2 * Math.PI * r() }));
+  const s = 1 / Math.sqrt(N);
+  const kl = Math.sqrt(K / (K + 1)), ks = Math.sqrt(1 / (K + 1));
+  const phLos = 2 * Math.PI * r();
+  return (t) => {
+    let re = 0, im = 0;
+    for (const c of comps) { const w = 2 * Math.PI * fd * Math.cos(c.a) * t + c.ph; re += Math.cos(w); im += Math.sin(w); }
+    re = ks * s * re + kl * Math.cos(2 * Math.PI * fd * 0.7 * t + phLos);
+    im = ks * s * im + kl * Math.sin(2 * Math.PI * fd * 0.7 * t + phLos);
+    return { re, im, p: re * re + im * im };
+  };
+}
+
+// ---------- small complex linear algebra (for MU-MIMO) ----------
+export const cx = (re, im = 0) => ({ re, im });
+export const cmul = (a, b) => ({ re: a.re * b.re - a.im * b.im, im: a.re * b.im + a.im * b.re });
+export const cadd = (a, b) => ({ re: a.re + b.re, im: a.im + b.im });
+export const cconj = (a) => ({ re: a.re, im: -a.im });
+export const cabs2 = (a) => a.re * a.re + a.im * a.im;
+export function cinv(A) {
+  const n = A.length;
+  const M = A.map((row, i) => [...row.map((v) => ({ ...v })), ...Array.from({ length: n }, (_, j) => cx(i === j ? 1 : 0))]);
+  for (let c = 0; c < n; c++) {
+    let p = c;
+    for (let r = c + 1; r < n; r++) if (cabs2(M[r][c]) > cabs2(M[p][c])) p = r;
+    [M[c], M[p]] = [M[p], M[c]];
+    const d = M[c][c], dd = cabs2(d);
+    if (dd < 1e-14) return null;
+    const inv = { re: d.re / dd, im: -d.im / dd };
+    M[c] = M[c].map((v) => cmul(v, inv));
+    for (let r = 0; r < n; r++) if (r !== c) {
+      const f = M[r][c];
+      M[r] = M[r].map((v, k) => ({ re: v.re - (f.re * M[c][k].re - f.im * M[c][k].im), im: v.im - (f.re * M[c][k].im + f.im * M[c][k].re) }));
+    }
+  }
+  return M.map((row) => row.slice(n));
+}
+
+export function lgamma(x) {
+  const g = 7, c = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+  if (x < 0.5) return Math.log(Math.PI / Math.abs(Math.sin(Math.PI * x))) - lgamma(1 - x);
+  x -= 1;
+  let a = c[0];
+  const t = x + g + 0.5;
+  for (let i = 1; i < 9; i++) a += c[i] / (x + i);
+  return 0.5 * Math.log(2 * Math.PI) + (x + 0.5) * Math.log(t) - t + Math.log(a);
+}
+// Gamma(shape k, scale 1) sample (Marsaglia and Tsang).
+export function gammaSample(r, k) {
+  if (k < 1) return gammaSample(r, k + 1) * Math.pow(r(), 1 / k);
+  const d = k - 1 / 3, c = 1 / Math.sqrt(9 * d);
+  for (;;) {
+    let x, v;
+    do { x = gauss(r); v = 1 + c * x; } while (v <= 0);
+    v = v * v * v;
+    const u = r();
+    if (u < 1 - 0.0331 * x ** 4 || Math.log(u) < 0.5 * x * x + d * (1 - v + Math.log(v))) return d * v;
+  }
+}
