@@ -318,3 +318,11 @@ figcaption { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); 
   50% { box-shadow: 0 0 0 6px rgba(255, 107, 53, 0.45); }
 }
 @media (prefers-reduced-motion: reduce) { .card .game-link img { animation: none; } }
+
+/* ---------- Channel Quest call-out (ChannelLab page) ---------- */
+.game-callout { display: flex; gap: 22px; align-items: flex-start; border: 1px solid var(--rule); border-left: 4px solid var(--orange); padding: 22px 24px; margin: 1.5em 0 2em; background: #fff; }
+.prose .game-callout h2 { margin: 0 0 0.4em; padding-top: 0; border-top: 0; }
+.game-callout .game-callout-icon { flex: 0 0 auto; }
+.game-callout .game-callout-icon img { width: 72px; height: 72px; border-radius: 16px; animation: game-pulse 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .game-callout .game-callout-icon img { animation: none; } }
+@media (max-width: 600px) { .game-callout { flex-direction: column; } }

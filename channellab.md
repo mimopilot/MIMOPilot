@@ -11,6 +11,16 @@ summary: "ChannelLab, an interactive teaching app for the wireless channel: eigh
   <img src="{{ '/assets/img/channellab-endorsed-light.svg' | relative_url }}" alt="ChannelLab, a MIMOPilot project, Newwave Lab, Trinity College Dublin" width="760" height="178">
 </figure>
 
+<div class="game-callout">
+  <a class="game-callout-icon" href="{{ '/channel-quest/' | relative_url }}"><img src="{{ '/assets/img/channel-quest-icon.svg' | relative_url }}" alt="" width="72" height="72"></a>
+  <div>
+    <p class="label">New // Browser game</p>
+    <h2>Play Channel Quest</h2>
+    <p>A game built on ChannelLab. Get a message through distance, noise, walls and echoes, one level at a time, starting from the very first wave. It runs in your browser, with nothing to install.</p>
+    <a class="btn btn-solid" href="{{ '/channel-quest/' | relative_url }}">Play Channel Quest</a>
+  </div>
+</div>
+
 ## How it started
 
 ChannelLab was not planned. While we were building the [channel emulator]({{ '/emulator/' | relative_url }}), we kept showing it to visitors, students and potential users, and kept running into the same problem: the emulator only makes sense if you already know what delay spread, Doppler and fading are. Most people we spoke to did not, and there was no reason they should.
