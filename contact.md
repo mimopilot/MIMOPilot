@@ -27,7 +27,7 @@ Write to <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a>.
 
 ## Follow the project
 
-New posts appear in the [development log]({{ '/log/' | relative_url }}). To be notified, add the [Atom feed]({{ '/feed.xml' | relative_url }}) to any feed reader.
+New posts appear in the [development log]({{ '/log/' | relative_url }}).
 
 ## Security
 
