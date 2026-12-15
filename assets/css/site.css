@@ -307,3 +307,8 @@ figcaption { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); 
 @media (max-width: 520px) { .footer-grid { grid-template-columns: 1fr; } }
 
 @media print { .site-header nav, .nav-mobile, .site-footer, .btn-row { display: none; } body { font-size: 11pt; } }
+
+/* ---------- Channel Quest game link (ChannelLab card) ---------- */
+.card .game-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; font-weight: 600; text-decoration: none; }
+.card .game-link img { width: 40px; height: 40px; }
+.card .game-link:hover span { text-decoration: underline; text-decoration-color: var(--blue-text); text-underline-offset: 3px; }
