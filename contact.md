@@ -29,6 +29,10 @@ Write to <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a>.
 
 New posts appear in the [development log]({{ '/log/' | relative_url }}).
 
+## Your data
+
+We keep what you send us only as long as we need it. To have it deleted, use the [deletion request]({{ '/privacy/' | relative_url }}#delete) in the privacy notice; you do not need to give a reason.
+
 ## Security
 
 If you find a security problem with this website, please email us with the subject line "Security" rather than posting it publicly.

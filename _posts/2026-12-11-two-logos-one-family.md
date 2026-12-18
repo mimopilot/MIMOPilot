@@ -23,7 +23,7 @@ The waveform on the left is a time-varying channel: the thing a receiver has to 
   <img src="{{ '/assets/img/channellab-horizontal-light.svg' | relative_url }}" alt="ChannelLab logo" width="560" height="131">
 </figure>
 
-ChannelLab's mark is a C for Channel, drawn like the frame of a lab window. Inside are bars that shrink from left to right: a multipath impulse response, the first picture most wireless courses draw. The first bar is teal, because it is the direct path. The last two sit outside the C, because real echoes do not stay inside any model.
+ChannelLab's mark is a C for Channel, drawn like the frame of a lab window. Inside are bars that shrink from left to right: a multipath impulse response, a picture most wireless courses draw early on. The first bar is teal, because it is the direct path. The last two sit outside the C, because real echoes do not stay inside any model.
 
 ## Why they look related
 

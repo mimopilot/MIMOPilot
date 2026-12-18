@@ -29,7 +29,7 @@ The target is the hard case: multiuser massive MIMO in time-varying channels, wh
 
 We do not want results that only hold in simulation, so every idea goes through three stages.
 
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Test stages">
 <table>
   <thead><tr><th>Stage</th><th>What it is</th><th>What it tells us</th></tr></thead>
   <tbody>
@@ -44,7 +44,7 @@ The channel emulator started as a tool for the second stage. It is now a product
 
 ## Why it matters
 
-Fast-moving users are a standard requirement for 5G and for the systems that follow it: vehicles, trains and connected transport all need reliable links at speed. A receiver that needs fewer pilots and less processing in those conditions frees capacity for data and lowers the cost of the hardware that runs it. We are also looking at how this work fits <abbr title="Open Radio Access Network">O-RAN</abbr>, where receiver algorithms can be deployed as software on open hardware.
+Fast-moving users are a standard requirement for 5G and for the systems that follow it: vehicles, trains and connected transport all need reliable links at speed. If a receiver can cope with those conditions using fewer pilots and less processing, more of each frame is left for data and the hardware that runs it can be simpler. Showing that it can is the aim of the project. We are also looking at how this work fits <abbr title="Open Radio Access Network">O-RAN</abbr>, where receiver algorithms can be deployed as software on open hardware.
 
 ## Publications
 

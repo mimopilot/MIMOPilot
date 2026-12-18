@@ -136,7 +136,9 @@ function showTitle() {
     }
     line(ctx, pts, { color: COL.teal, width: 3 });
   };
-  const tick = () => { t += 0.05; c.redraw(); raf = requestAnimationFrame(tick); };
+  const t0 = performance.now();
+  // decorative: runs for under 5 seconds (WCAG 2.2.2), not at all with reduced motion
+  const tick = () => { t += 0.05; c.redraw(); if (performance.now() - t0 < 4800) raf = requestAnimationFrame(tick); };
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) tick();
   cleanup = () => { cancelAnimationFrame(raf); c.destroy(); };
 }
@@ -172,7 +174,7 @@ function showMap() {
 // ---------- settings ----------
 function showSettings() {
   const form = el('div', { class: 'settings' });
-  const row = (title, desc, ctl) => form.append(el('div', { class: 'set-row' }, el('div', {}, el('h3', {}, title), el('p', {}, desc)), ctl));
+  const row = (title, desc, ctl) => form.append(el('div', { class: 'set-row' }, el('div', {}, el('h2', {}, title), el('p', {}, desc)), ctl));
   const depth = el('div', { class: 'seg' }, ['explorer', 'engineer'].map((d) => {
     const b = el('button', { type: 'button', class: 'seg-btn', 'aria-pressed': String(state.depth === d), text: d === 'explorer' ? 'Explorer' : 'Engineer' });
     b.addEventListener('click', () => { state.depth = d; saveState(); showSettings(); });
@@ -186,12 +188,15 @@ function showSettings() {
   un.addEventListener('click', () => { state.unlockAll = !state.unlockAll; saveState(); showSettings(); });
   row('Teacher mode', 'Open every level at once, for a class that should jump to a topic.', un);
   let armed = false;
-  const reset = el('button', { type: 'button', class: 'btn', text: 'Reset progress' });
+  const reset = el('button', { type: 'button', class: 'btn', text: 'Delete saved data' });
   reset.addEventListener('click', () => {
-    if (!armed) { armed = true; reset.textContent = 'Click again to erase all stars'; return; }
-    state.stars = {}; state.predicted = {}; saveState(); showSettings();
+    if (!armed) { armed = true; reset.textContent = 'Click again to delete everything'; return; }
+    try { localStorage.removeItem(SAVE_KEY); } catch (e) { /* storage blocked: nothing saved */ }
+    Object.keys(state).forEach((k) => delete state[k]);
+    Object.assign(state, structuredClone(DEFAULTS));
+    showSettings();
   });
-  row('Progress', 'Progress is kept in this browser only. Nothing is sent anywhere.', reset);
+  row('Your saved data', 'Stars, predictions and settings are kept in this browser only, under the name channel-quest-v1. Nothing is sent anywhere. Delete removes all of it.', reset);
   shell(el('h1', {}, 'Settings'), form);
 }
 

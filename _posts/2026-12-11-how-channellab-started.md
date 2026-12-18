@@ -13,7 +13,7 @@ While building the channel emulator, we showed it to a lot of people: visiting a
 
 ## From explanations to an app
 
-The first fix was small: a few pages, each explaining one effect, each with a plot that changed when you moved a control. Path loss first, then multipath, then Doppler. It worked better than slides, because people could try things. "What if the user drives faster?" became a slider rather than a sentence.
+The first fix was small: a few pages, each explaining one effect, each with a plot that changed when you moved a control. Path loss first, then multipath, then Doppler. In our demonstrations it held attention better than slides had, because people could try things. "What if the user drives faster?" became a slider rather than a sentence.
 
 Those pages grew into chapters, and the chapters grew into an app. ChannelLab now has eight chapters that run from path loss and shadowing all the way to 3GPP TR 38.901 and a virtual version of the emulator itself, plus a link-budget calculator, a 5G NR carrier planner and graded lab assignments.
 

@@ -78,21 +78,21 @@ a { color: var(--navy); text-underline-offset: 3px; text-decoration-color: var(-
 .tile { position: relative; display: flex; flex-direction: column; gap: 2px; min-height: 92px; padding: 10px 12px; border: 1px solid var(--rule); text-decoration: none; color: var(--graphite); background: #fff; }
 a.tile:hover { border-color: var(--navy); }
 .tile.done { border-left: 4px solid var(--teal); }
-.tile.locked { color: #9a9aa6; background: #fafbfc; }
+.tile.locked { color: #5E5E6B; background: #fafbfc; border-style: dashed; }
 .tile .n { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
 .tile .name { font-weight: 600; color: var(--navy); line-height: 1.25; }
-.tile.locked .name { color: #9a9aa6; }
+.tile.locked .name { color: #5E5E6B; }
 .tile .st { margin-top: auto; color: var(--orange-text); letter-spacing: 2px; font-size: 0.9rem; }
-.tile.locked .st { color: #c7c9d3; }
-.tile .boss { position: absolute; top: 8px; right: 8px; font-family: var(--mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; background: var(--orange); color: #fff; padding: 1px 6px; }
-.tile.locked .boss { background: #c7c9d3; }
+.tile.locked .st { color: #6B6B78; }
+.tile .boss { position: absolute; top: 8px; right: 8px; font-family: var(--mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; background: var(--orange-text); color: #fff; padding: 1px 6px; }
+.tile.locked .boss { background: #5E5E6B; }
 
 /* settings */
 .settings { border: 1px solid var(--rule); }
 .set-row { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 18px; border-top: 1px solid var(--rule); }
 .set-row:first-child { border-top: 0; }
 .set-row p { margin: 0; color: var(--muted); font-size: 0.94rem; max-width: 60ch; }
-.set-row h3 { margin: 0 0 4px; }
+.set-row h2 { margin: 0 0 4px; font-size: 1.05rem; }
 
 /* story / predict / result */
 .story, .result { max-width: 760px; }
@@ -175,3 +175,12 @@ canvas.dragging { cursor: grabbing; }
   .return { margin-left: auto; padding: 5px 10px; }
   .foot { padding: 20px 16px; }
 }
+
+/* keyboard control for draggable diagrams */
+.plot { position: relative; }
+canvas.drag-area:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+.kbd-cursor { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border: 3px solid var(--orange); border-radius: 50%; box-shadow: 0 0 0 2px #fff; pointer-events: none; display: none; }
+.kbd-cursor.holding { background: rgba(255, 107, 53, 0.25); }
+.plot.kbd-on .kbd-cursor { display: block; }
+.kbd-help { font-size: 0.82rem; color: var(--muted); margin: 6px 0 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }

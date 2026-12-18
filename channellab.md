@@ -12,7 +12,7 @@ summary: "ChannelLab, an interactive teaching app for the wireless channel: eigh
 </figure>
 
 <div class="game-callout">
-  <a class="game-callout-icon" href="{{ '/channel-quest/' | relative_url }}"><img src="{{ '/assets/img/channel-quest-icon.svg' | relative_url }}" alt="" width="72" height="72"></a>
+  <a class="game-callout-icon" href="{{ '/channel-quest/' | relative_url }}"><img src="{{ '/assets/img/channel-quest-icon.svg' | relative_url }}" alt="Play Channel Quest" width="72" height="72"></a>
   <div>
     <p class="label">New // Browser game</p>
     <h2>Play Channel Quest</h2>
@@ -52,7 +52,7 @@ Two features came from watching people use it. **Snapshot and compare** keeps th
 
 ## Editions
 
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="ChannelLab editions">
 <table>
   <thead><tr><th>Edition</th><th>Status</th><th>Requirements</th></tr></thead>
   <tbody>

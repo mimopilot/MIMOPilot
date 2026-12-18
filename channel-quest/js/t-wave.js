@@ -1,5 +1,5 @@
 // Template: shape a wave until it matches a target (amplitude, frequency, phase, sums, AM).
-import { slider, canvasBox, axes, line, COL, label } from './ui.js';
+import { slider, button, canvasBox, axes, line, COL, label } from './ui.js';
 
 export function mount(stage, lv, api) {
   const p = lv.p;
@@ -63,8 +63,17 @@ export function mount(stage, lv, api) {
 
   let raf = 0;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const tick = () => { tau += 0.004; tbox.redraw(); raf = requestAnimationFrame(tick); };
-  if (p.travel !== false && !reduce) tick();
+  let moving = false;
+  const tick = () => { tau += 0.004; tbox.redraw(); if (moving) raf = requestAnimationFrame(tick); };
+  if (p.travel !== false) {
+    const pause = button(api.controls, reduce ? 'Play the wave' : 'Pause the wave', () => {
+      moving = !moving; pause.textContent = moving ? 'Pause the wave' : 'Play the wave';
+      pause.setAttribute('aria-pressed', String(!moving));
+      if (moving) raf = requestAnimationFrame(tick); else cancelAnimationFrame(raf);
+    });
+    pause.setAttribute('aria-pressed', String(reduce));
+    if (!reduce) { moving = true; tick(); }
+  }
 
   function evaluate() {
     let se = 0, st = 0, peak = 0;
@@ -82,5 +91,5 @@ export function mount(stage, lv, api) {
     api.update({ match, clipped, cur });
   }
   evaluate();
-  return { destroy() { cancelAnimationFrame(raf); tbox.destroy(); sbox && sbox.destroy(); } };
+  return { destroy() { moving = false; cancelAnimationFrame(raf); tbox.destroy(); sbox && sbox.destroy(); } };
 }

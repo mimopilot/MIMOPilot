@@ -76,9 +76,9 @@ The emulator runs on USRP software-defined radios connected in a ring. The signa
 
 There are three usual ways to test a receiver against a realistic channel. Each has its place; this is where ours sits.
 
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="How the emulator compares">
 <table class="compare">
-<thead><tr><th></th><th>Field trial</th><th>Software simulation only</th><th>Commercial channel emulator</th><th>MIMOPilot emulator</th></tr></thead>
+<thead><tr><th scope="col">Compared on</th><th>Field trial</th><th>Software simulation only</th><th>Commercial channel emulator</th><th>MIMOPilot emulator</th></tr></thead>
 <tbody>
 <tr><td>Same channel every run</td><td>No</td><td>Yes</td><td>Yes</td><td>Yes, fixed seed</td></tr>
 <tr><td>Real radio hardware in the loop</td><td>Yes</td><td>No</td><td>Yes</td><td>Yes, USRP radios</td></tr>
@@ -89,7 +89,7 @@ There are three usual ways to test a receiver against a realistic channel. Each 
 </table>
 </div>
 
-We are not a replacement for a certified commercial emulator when you need formal conformance results. We are a repeatable, affordable way to get real-hardware results early, before that stage.
+We are not a replacement for a certified commercial emulator when you need formal conformance results. What we offer is a way to get repeatable, real-hardware results earlier, on software-defined radios rather than dedicated emulator hardware.
 
 ## Status
 

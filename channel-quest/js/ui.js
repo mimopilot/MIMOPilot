@@ -89,17 +89,67 @@ export function canvasBox(parent, { ratio = 0.6, label, cls = '' } = {}) {
 }
 
 // Make points on a canvas draggable. pick(p) returns a handle or null; move(handle, p) moves it.
+// Works with a pointer and with the keyboard: Tab to the diagram, arrows move a ring cursor,
+// Enter or Space picks up the nearest point and drops it again, Escape drops it.
 export function draggable(box, { pick, move, end }) {
   let h = null;
-  box.cv.classList.add('drag-area');
-  box.cv.addEventListener('pointerdown', (e) => {
+  const cv = box.cv;
+  cv.classList.add('drag-area');
+  cv.addEventListener('pointerdown', (e) => {
     h = pick(box.pos(e));
-    if (h) { box.cv.setPointerCapture(e.pointerId); box.cv.classList.add('dragging'); e.preventDefault(); }
+    if (h) { cv.setPointerCapture(e.pointerId); cv.classList.add('dragging'); e.preventDefault(); }
   });
-  box.cv.addEventListener('pointermove', (e) => { if (h) move(h, box.pos(e)); });
-  const stop = () => { if (h) { h = null; box.cv.classList.remove('dragging'); end && end(); } };
-  box.cv.addEventListener('pointerup', stop);
-  box.cv.addEventListener('pointercancel', stop);
+  cv.addEventListener('pointermove', (e) => { if (h) move(h, box.pos(e)); });
+  const stop = () => { if (h) { h = null; cv.classList.remove('dragging'); end && end(); } };
+  cv.addEventListener('pointerup', stop);
+  cv.addEventListener('pointercancel', stop);
+
+  // keyboard
+  const cap = box.fig.querySelector('figcaption');
+  cv.tabIndex = 0;
+  cv.setAttribute('role', 'application');
+  cv.setAttribute('aria-label', (cap ? cap.textContent.replace(/[.\s]+$/, '') + '. ' : 'Interactive diagram. ') +
+    'Arrow keys move the cursor, Enter picks up the nearest point and drops it, Shift with an arrow moves faster.');
+  const ring = el('span', { class: 'kbd-cursor', 'aria-hidden': 'true' });
+  const live = el('span', { class: 'sr-only', 'aria-live': 'polite' });
+  const help = el('p', { class: 'kbd-help', text: 'Keyboard: Tab to the diagram, arrows move the ring, Enter picks up or drops a point.' });
+  box.fig.append(ring, live, help);
+  let kb = null; let held = null;
+  const show = () => { ring.style.left = (cv.offsetLeft + kb.x) + 'px'; ring.style.top = (cv.offsetTop + kb.y) + 'px'; ring.classList.toggle('holding', !!held); };
+  const nearest = (p0) => {
+    if (pick(p0)) return p0;
+    for (let r = 6; r < Math.max(box.w, box.h); r += 6) {
+      for (let a = 0; a < 360; a += Math.max(4, 360 / (r / 2))) {
+        const q = { x: p0.x + r * Math.cos(a * Math.PI / 180), y: p0.y + r * Math.sin(a * Math.PI / 180) };
+        if (q.x < 0 || q.y < 0 || q.x > box.w || q.y > box.h) continue;
+        if (pick(q)) return q;
+      }
+    }
+    return null;
+  };
+  cv.addEventListener('focus', () => { if (!kb) kb = { x: box.w / 2, y: box.h / 2 }; box.fig.classList.add('kbd-on'); show(); });
+  cv.addEventListener('blur', () => { box.fig.classList.remove('kbd-on'); if (held) { held = null; end && end(); } });
+  cv.addEventListener('keydown', (e) => {
+    const step = e.shiftKey ? 40 : (e.altKey ? 2 : 10);
+    const d = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
+    if (d) {
+      e.preventDefault();
+      kb = { x: Math.min(box.w, Math.max(0, kb.x + d[0])), y: Math.min(box.h, Math.max(0, kb.y + d[1])) };
+      if (held) move(held, kb);
+      show();
+    } else if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      if (held) { held = null; live.textContent = 'Dropped.'; end && end(); }
+      else {
+        const q = nearest(kb);
+        if (q) { kb = q; held = pick(q); live.textContent = 'Picked up. Use the arrow keys to move it, Enter to drop.'; }
+        else live.textContent = 'Nothing to pick up here.';
+      }
+      show();
+    } else if (e.key === 'Escape' && held) {
+      held = null; live.textContent = 'Dropped.'; end && end(); show();
+    }
+  });
 }
 
 // ---------- plotting ----------
